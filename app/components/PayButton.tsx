@@ -46,7 +46,7 @@ export default function PayButton({ level, amount, email }: PayButtonProps) {
     // Access Paystack global
     const handler = (window as any).PaystackPop.setup({
       // connect to Paystack account.
-      key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY,
+      key: process.env.PAYSTACK_PUBLIC_KEY,
 
       // Add REQUIRED fields
       email,
@@ -72,7 +72,7 @@ export default function PayButton({ level, amount, email }: PayButtonProps) {
 
   return (
     <button
-    className=" py-2 px-2 bg-blue-500 text-white rounded-xl md:rounded-2xl text-xs sm:text-sm md:text-base  w-full sm:px-5 md:px-6"
+      className=" py-2 px-2 bg-blue-500 text-white rounded-xl md:rounded-2xl text-xs sm:text-sm md:text-base  w-full sm:px-5 md:px-6"
       onClick={handlePayment}
     >
       Pay Now
