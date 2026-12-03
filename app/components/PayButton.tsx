@@ -46,7 +46,7 @@ export default function PayButton({ level, amount, email }: PayButtonProps) {
     // Access Paystack global
     const handler = (window as any).PaystackPop.setup({
       // connect to Paystack account.
-      key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY,
+      key: process.env.PAYSTACK_PUBLIC_KEY,
 
       // Add REQUIRED fields
       email,
