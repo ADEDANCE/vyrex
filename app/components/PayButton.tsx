@@ -38,6 +38,7 @@ export default function PayButton({ level, amount, email }: PayButtonProps) {
 
   // payment function
   const handlePayment = () => {
+    console.log("Paystack key:", process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY);
     // safety check
     if (!(window as any).PaystackPop) {
       alert("Paystack not loaded yet. Try again.");
@@ -72,7 +73,7 @@ export default function PayButton({ level, amount, email }: PayButtonProps) {
 
   return (
     <button
-    className=" py-2 px-2 bg-blue-500 text-white rounded-xl md:rounded-2xl text-xs sm:text-sm md:text-base  w-full sm:px-5 md:px-6"
+      className=" py-2 px-2 bg-blue-500 text-white rounded-xl md:rounded-2xl text-xs sm:text-sm md:text-base  w-full sm:px-5 md:px-6"
       onClick={handlePayment}
     >
       Pay Now
